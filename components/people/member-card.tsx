@@ -296,17 +296,59 @@ function MemberCard({ member }: { member: MemberEntry }) {
   );
 }
 
-function RobotCard() {
+type RobotEntry = {
+  name: string;
+  photo: string;
+  href?: string;
+};
+
+const robots: RobotEntry[] = [
+  {
+    name: "Hello Robot Stretch 4",
+    photo: "/images/robots/hello-robot-stretch-4-clean.jpg",
+    href: "https://hello-robot.com/stretch-4/",
+  },
+];
+
+function RobotCard({ robot }: { robot?: RobotEntry }) {
+  if (!robot) {
+    return (
+      <article className="flex flex-col items-center text-center">
+        <div
+          className="flex size-[136px] items-center justify-center rounded-full bg-muted text-lg font-medium text-muted-foreground"
+          aria-hidden
+        >
+          TBD
+        </div>
+        <h3 className="mt-4 text-base font-semibold leading-snug text-foreground sm:text-lg">
+          TBD
+        </h3>
+      </article>
+    );
+  }
+
   return (
     <article className="flex flex-col items-center text-center">
-      <div
-        className="flex size-[136px] items-center justify-center rounded-full bg-muted text-lg font-medium text-muted-foreground"
-        aria-hidden
-      >
-        TBD
-      </div>
+      <Image
+        src={robot.photo}
+        alt={robot.name}
+        width={136}
+        height={136}
+        className="size-[136px] rounded-full object-cover"
+      />
       <h3 className="mt-4 text-base font-semibold leading-snug text-foreground sm:text-lg">
-        TBD
+        {robot.href ? (
+          <Link
+            href={robot.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:underline"
+          >
+            {robot.name}
+          </Link>
+        ) : (
+          robot.name
+        )}
       </h3>
     </article>
   );
@@ -354,7 +396,9 @@ export function PeopleSections({ members }: { members: MemberEntry[] }) {
       <section>
         <h2 className={sectionHeadingClass}>Robots</h2>
         <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
-          <RobotCard />
+          {robots.map((robot) => (
+            <RobotCard key={robot.name} robot={robot} />
+          ))}
           <RobotCard />
         </div>
       </section>
